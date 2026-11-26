@@ -1,0 +1,9 @@
+# Environment variables
+.env
+# Virtual environments
+.venv
+# Python files
+__pycache__/
+*.py[oc]
+reports/*.pdf
+
