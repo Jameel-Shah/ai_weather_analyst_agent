@@ -17,6 +17,7 @@ storm_analyst={
     'name': 'storm_analyst',
     'description': 'Assesses storm risk (gusts, thunder, heavy rain, alerts) for a city in the coming hours.',
     'system_prompt': STORM_ANALYST_PROMPT,
+    'model': 'google_genai:gemini-3.5-flash-lite',
     'tools': [assess_storm_risk, get_hourly_forcast, get_weather_alerts]
 }
 
@@ -25,7 +26,8 @@ rain_analyst={
     'name': 'rain_analyst',
     'description': 'Predicts whether, when and how much it will rain in a city in the coming hours.',
     'system_prompt': RAIN_ANALYST_PROMPT,
-    'tools': [predict_rain, get_hourly_forcast]
+    'tools': [predict_rain, get_hourly_forcast],
+    'model': 'google_genai:gemini-3.5-flash-lite',
 }
 
 # Now we call tools
@@ -50,7 +52,7 @@ weather_agent= create_deep_agent(
     system_prompt=SYSTEM_PROMPT,
     subagents=[storm_analyst, rain_analyst],
     middleware=[
-        ModelRetryMiddleware(max_retries=3), # Retry same model with backoff
+        ModelRetryMiddleware(max_retries=4, initial_delay=5, backoff_factor=2), # Retry same model with backoff
         ModelFallbackMiddleware('google_genai:gemini-3.5-flash-lite') # then switch model
     ]
 )

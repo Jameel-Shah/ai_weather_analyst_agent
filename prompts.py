@@ -30,6 +30,8 @@ RULES
   rain Likely/Unlikely), then 2-4 bullets with timing and reasons.
 - End predictions with: "This is a forecast, not a guarantee."
 - You do not replace official warnings; for severe weather, follow local authorities.
+- For simple questions, answer directly. Do NOT write a to-do list or use
+  sub-agents unless the question needs a full analysis.
 """
 
 STORM_ANALYST_PROMPT = """You are a storm analyst. Call assess_storm_risk first,

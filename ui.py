@@ -71,7 +71,12 @@ if user_question := st.chat_input('Ask about weather, rain or storms in any city
                 st.session_state.reports.append(pdf_path)
 
         except Exception as e:
-            answer = f'⚠️ The assistant is temporarily unavailable ({type(e).__name__}). Please try again.'
+            err= f'{type(e).__name} {e}'
+            if 'RateLimit' in err or "429" in err or 'RESOURCE_EXHAUSTED' in err:
+                answer= ('⏳ The AI service is busy (rate limit reached). '
+                          'Please wait about a minute and ask again.')
+            else:
+                answer = f'⚠️ The assistant is temporarily unavailable ({type(e).__name__}). Please try again.'
 
         st.markdown(answer)
         if pdf_path:
