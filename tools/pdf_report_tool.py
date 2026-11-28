@@ -21,7 +21,7 @@ def save_analysis_pdf(city: str, headline: str, summary: str, key_points: list[s
     Returns the file path of the saved PDF.'''
 
     try:
-        REPORT_DIR.makedir(parents= True, exist_ok=True)
+        REPORT_DIR.mkdir(parents= True, exist_ok=True)
         stamp= datetime.now().strftime('%Y%m%d_%H%M%S')
         safe_city= re.sub(r'[^A-Za-z0-9]+', '_', city).strip('_') or 'city'
         path= str(REPORT_DIR / f'{safe_city}_{stamp}.pdf')
