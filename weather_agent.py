@@ -46,13 +46,13 @@ checkpointer= InMemorySaver()
 
 # Creating  Deep agent
 weather_agent= create_deep_agent(
-    model='google_genai:gemini-3.5-flash',
+    model='google_genai:gemini-3.6-flash-lite',
     tools=tools,
     checkpointer=checkpointer,
     system_prompt=SYSTEM_PROMPT,
     subagents=[storm_analyst, rain_analyst],
     middleware=[
         ModelRetryMiddleware(max_retries=4, initial_delay=5, backoff_factor=2), # Retry same model with backoff
-        ModelFallbackMiddleware('google_genai:gemini-3.5-flash-lite') # then switch model
+        ModelFallbackMiddleware('google_genai:gemini-3.5-flash') # then switch model
     ]
 )
